@@ -2,6 +2,7 @@ package com.rideassistant.capture
 
 import android.accessibilityservice.AccessibilityService
 import android.view.accessibility.AccessibilityEvent
+import com.rideassistant.action.DriverAssistController
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -15,6 +16,7 @@ class RideAccessibilityService : AccessibilityService() {
     @Inject lateinit var adapterRegistry: AppAdapterRegistry
     @Inject lateinit var appDetector: AppDetector
     @Inject lateinit var captureManager: CaptureManager
+    @Inject lateinit var driverAssistController: DriverAssistController
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -29,7 +31,7 @@ class RideAccessibilityService : AccessibilityService() {
         val adapter = adapterRegistry.getAdapterForPackage(pkg) ?: return
         val startNs = System.nanoTime()
 
-        val root = rootInActiveWindow ?: return
+        val root = rootInActiveWindow ?: event.source ?: return
         try {
             val offerText = TextTree.extractFromRoot(root, adapter.platformName)
             if (adapter.isLikelyOfferScreen(offerText)) {

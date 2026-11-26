@@ -48,7 +48,11 @@ fun HomeScreen(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = if (settings.monitoringEnabled) "Active • ${captureState.status}" else "Paused",
+                    text = if (settings.monitoringEnabled) {
+                        "Active • ${captureState.status} • Events: ${captureState.totalEventsProcessed}"
+                    } else {
+                        "Paused • Events: ${captureState.totalEventsProcessed}"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )

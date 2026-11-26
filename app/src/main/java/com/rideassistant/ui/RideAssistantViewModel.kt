@@ -79,6 +79,18 @@ class RideAssistantViewModel @Inject constructor(
         }
     }
 
+    fun simulateTestOffer() {
+        val sample = com.rideassistant.capture.RideOfferText(
+            platform = "Rapido",
+            detectedAt = System.currentTimeMillis(),
+            visibleTexts = listOf("Rapido Auto Order", "₹185", "1.2 km", "8.7 km", "22 min", "Connaught Place", "Noida Sector 18", "Accept"),
+            normalizedTexts = listOf("Rapido Auto Order", "₹185", "1.2 km", "8.7 km", "22 min", "Connaught Place", "Noida Sector 18", "Accept"),
+            sourceNodeMetadata = emptyList(),
+            confidence = 0.95f
+        )
+        captureManager.onOfferCaptured(sample, 1L)
+    }
+
     fun toggleHomePriority(enabled: Boolean) {
         viewModelScope.launch { settingsDataStore.setHomePriorityEnabled(enabled) }
     }

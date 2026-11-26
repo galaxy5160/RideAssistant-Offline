@@ -26,6 +26,7 @@ fun HomeScreen(
     onToggleMonitoring: (Boolean) -> Unit,
     onToggleHomePriority: (Boolean) -> Unit,
     onToggleBubble: (Boolean) -> Unit,
+    onSimulateTestOffer: () -> Unit = {},
     onNavigate: (String) -> Unit
 ) {
     Column(
@@ -128,6 +129,7 @@ fun HomeScreen(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
+            TextButton(onClick = onSimulateTestOffer) { Text("Test Offer") }
             TextButton(onClick = { onNavigate(NavRoutes.DIAGNOSTICS) }) { Text("Diagnostics") }
             TextButton(onClick = { onNavigate(NavRoutes.GUIDE) }) { Text("Guide") }
             TextButton(onClick = { onNavigate(NavRoutes.PRIVACY) }) { Text("Privacy") }
